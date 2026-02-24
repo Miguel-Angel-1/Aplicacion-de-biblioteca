@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Libros{% endblock %}
+
+{% block content %}
+<div class="col-lg-10 mx-auto">
+
+<div class="card shadow mb-4">
+<div class="card-header bg-warning fw-bold">Nuevo Libro</div>
+<div class="card-body">
+<form method="POST" class="row g-3">
+<input class="form-control" name="isbn" placeholder="ISBN" required>
+<input class="form-control" name="titulo" placeholder="Título" required>
+<input class="form-control" name="autor" placeholder="Autor" required>
+<input class="form-control" name="editorial" placeholder="Editorial">
+<input type="date" class="form-control" name="anio_pub">
+<button class="btn btn-warning w-100">Guardar</button>
+</form>
+</div>
+</div>
+
+<form method="GET" class="mb-3">
+<input class="form-control" name="q" placeholder="Buscar por ISBN o título">
+</form>
+
+<div class="card shadow">
+<div class="card-header bg-dark text-white text-center">Libros</div>
+<div class="card-body">
+<table class="table table-striped text-center">
+<thead>
+<tr><th>ISBN</th><th>Título</th><th>Autor</th><th>Editorial</th><th>Año</th><th>Acciones</th></tr>
+</thead>
+<tbody>
+{% for l in libros %}
+<tr>
+<td>{{ l.ISBN }}</td>
+<td>{{ l.titulo }}</td>
+<td>{{ l.autor }}</td>
+<td>{{ l.editorial }}</td>
+<td>{{ l.anio_pub }}</td>
+<td class="text-end">
+<a href="/libro/editar/{{ l.ISBN }}" class="btn btn-warning btn-sm">✏️</a>
+<a href="/libro/eliminar/{{ l.ISBN }}" class="btn btn-danger btn-sm"
+ onclick="return confirm('Al realizar esta accion, se borrara el registro directamente de la base de datos, ¿Desea continuar con la operación?');">🗑️</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+{% endblock %}

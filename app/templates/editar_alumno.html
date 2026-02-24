@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Editar Alumno{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-warning fw-bold">
+        Editar Alumno
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" name="nombre" value="{{ alumno.nombre }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Grupo</label>
+            <input class="form-control" name="grupo" value="{{ alumno.grupo }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input class="form-control" name="correo" value="{{ alumno.correo }}">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Celular</label>
+            <input class="form-control" name="celular" value="{{ alumno.celular }}" required>
+          </div>
+
+          <button class="btn btn-warning w-100">Actualizar</button>
+          <a href="/alumno" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

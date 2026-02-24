@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Préstamos{% endblock %}
+
+{% block content %}
+<div class="col-lg-11 mx-auto">
+
+<div class="card shadow mb-4">
+<div class="card-header bg-danger text-white fw-bold">Nuevo Préstamo</div>
+<div class="card-body">
+<form method="POST" class="row g-3">
+<input class="form-control" name="isbn" placeholder="ISBN" required>
+<input class="form-control" name="id_alumno" placeholder="ID Alumno" required>
+<input class="form-control" name="id_bibliotecario" placeholder="ID Bibliotecario" required>
+<input type="date" class="form-control" name="fecha_prestamo" required>
+<input type="date" class="form-control" name="fecha_devolucion" required>
+<button class="btn btn-danger w-100">Guardar</button>
+</form>
+</div>
+</div>
+
+<form method="GET" class="mb-3">
+<input class="form-control" name="q" placeholder="Buscar por libro o alumno">
+</form>
+
+<div class="card shadow">
+<div class="card-header bg-dark text-white text-center">Préstamos</div>
+<div class="card-body">
+<table class="table table-striped text-center">
+<thead>
+<tr>
+<th>ID</th><th>Libro</th><th>Alumno</th><th>Bibliotecario</th>
+<th>Prestado</th><th>Devolución</th><th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+{% for p in prestamos %}
+<tr>
+<td>{{ p.id_prestamo }}</td>
+<td>{{ p.titulo }}</td>
+<td>{{ p.alumno }}</td>
+<td>{{ p.bibliotecario }}</td>
+<td>{{ p.fecha_prestamo }}</td>
+<td>{{ p.fecha_devolucion }}</td>
+<td class="text-end">
+<a href="/prestamo/editar/{{ p.id_prestamo }}" class="btn btn-warning btn-sm">✏️</a>
+<a href="/prestamo/eliminar/{{ p.id_prestamo }}" class="btn btn-danger btn-sm"
+ onclick="return confirm('Al realizar esta accion, se borrara el registro directamente de la base de datos, ¿Desea continuar con la operación?');">🗑️</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+{% endblock %}

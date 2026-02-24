@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Bibliotecarios{% endblock %}
+
+{% block content %}
+<div class="col-lg-10 mx-auto">
+
+<div class="card shadow mb-4">
+<div class="card-header bg-success text-white fw-bold">Nuevo Bibliotecario</div>
+<div class="card-body">
+<form method="POST" class="row g-3">
+    <input class="form-control col" name="nombre" placeholder="Nombre" required>
+    <input class="form-control col" name="turno" placeholder="Turno" required>
+    <input class="form-control col" name="usuario" placeholder="Usuario">
+    <input class="form-control col" name="correo" placeholder="Correo">
+    <button class="btn btn-success w-100">Guardar</button>
+</form>
+</div>
+</div>
+
+<form method="GET" class="mb-3">
+<input class="form-control" name="q" placeholder="Buscar por nombre o turno">
+</form>
+
+<div class="card shadow">
+<div class="card-header bg-dark text-white text-center">Bibliotecarios</div>
+<div class="card-body">
+<table class="table table-striped text-center">
+<thead>
+<tr><th>ID</th><th>Nombre</th><th>Turno</th><th>Usuario</th><th>Correo</th><th>Acciones</th></tr>
+</thead>
+<tbody>
+{% for b in bibliotecarios %}
+<tr>
+<td>{{ b.id_bibliotecario }}</td>
+<td>{{ b.nombre }}</td>
+<td>{{ b.turno }}</td>
+<td>{{ b.usuario }}</td>
+<td>{{ b.correo }}</td>
+<td class="text-end">
+<a href="/bibliotecario/editar/{{ b.id_bibliotecario }}" class="btn btn-warning btn-sm">✏️</a>
+<a href="/bibliotecario/eliminar/{{ b.id_bibliotecario }}" class="btn btn-danger btn-sm"
+onclick="return confirm('Al realizar esta accion, se borrara el registro directamente de la base de datos, ¿Desea continuar con la operación?');">🗑️</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+{% endblock %}

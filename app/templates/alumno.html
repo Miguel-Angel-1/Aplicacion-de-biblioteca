@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Alumnos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-10">
+
+<!-- FORMULARIO -->
+<div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white fw-bold">Nuevo Alumno</div>
+    <div class="card-body">
+        <form method="POST" class="row g-3">
+            <div class="col-md-6">
+                <input class="form-control" name="nombre" placeholder="Nombre" required>
+            </div>
+            <div class="col-md-6">
+                <input class="form-control" name="grupo" placeholder="Grupo" required>
+            </div>
+            <div class="col-md-6">
+                <input class="form-control" name="correo" placeholder="Correo">
+            </div>
+            <div class="col-md-6">
+                <input class="form-control" name="celular" placeholder="Celular" required>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-success w-100">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- BUSCADOR -->
+<form method="GET" class="mb-3">
+    <input class="form-control" name="q" placeholder="Buscar por nombre o grupo">
+</form>
+
+<!-- TABLA -->
+<div class="card shadow">
+<div class="card-header bg-dark text-white text-center">Lista de Alumnos</div>
+<div class="card-body">
+<table class="table table-striped align-middle text-center">
+<thead>
+<tr>
+    <th>ID</th><th>Nombre</th><th>Grupo</th><th>Correo</th><th>Celular</th><th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+{% for a in alumnos %}
+<tr>
+    <td>{{ a.id_alumno }}</td>
+    <td>{{ a.nombre }}</td>
+    <td>{{ a.grupo }}</td>
+    <td>{{ a.correo }}</td>
+    <td>{{ a.celular }}</td>
+    <td class="text-end">
+        <a href="/alumno/editar/{{ a.id_alumno }}" class="btn btn-warning btn-sm">✏️</a>
+        <a href="/alumno/eliminar/{{ a.id_alumno }}" class="btn btn-danger btn-sm"
+            onclick="return confirm('Al realizar esta accion, se borrara el registro directamente de la base de datos, ¿Desea continuar con la operación?');">🗑️</a>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+{% endblock %}

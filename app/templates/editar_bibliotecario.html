@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Editar Bibliotecario{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-warning fw-bold">
+        Editar Bibliotecario
+      </div>
+      <div class="card-body">
+        <form method="POST">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" name="nombre" value="{{ bibliotecario.nombre }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Turno</label>
+            <input class="form-control" name="turno" value="{{ bibliotecario.turno }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            <input class="form-control" name="usuario" value="{{ bibliotecario.usuario }}">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input class="form-control" name="correo" value="{{ bibliotecario.correo }}">
+          </div>
+
+          <button class="btn btn-warning w-100">Actualizar</button>
+          <a href="/bibliotecario" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

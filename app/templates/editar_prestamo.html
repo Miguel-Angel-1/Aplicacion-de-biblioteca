@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Editar Préstamo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow">
+      <div class="card-header bg-warning fw-bold">
+        Editar Préstamo
+      </div>
+      <div class="card-body">
+        <form method="POST">
+
+          <div class="mb-3">
+            <label class="form-label">ISBN</label>
+            <input class="form-control" name="isbn" value="{{ prestamo.ISBN }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">ID Alumno</label>
+            <input class="form-control" name="id_alumno" value="{{ prestamo.id_alumno }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">ID Bibliotecario</label>
+            <input class="form-control" name="id_bibliotecario" value="{{ prestamo.id_bibliotecario }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Fecha Préstamo</label>
+            <input type="date" class="form-control" name="fecha_prestamo"
+                   value="{{ prestamo.fecha_prestamo }}">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Fecha Devolución</label>
+            <input type="date" class="form-control" name="fecha_devolucion"
+                   value="{{ prestamo.fecha_devolucion }}">
+          </div>
+
+          <button class="btn btn-warning w-100">Actualizar</button>
+          <a href="/prestamo" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
